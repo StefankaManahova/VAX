@@ -167,19 +167,6 @@
 			
             window.addEventListener('deviceorientation', deviceOrientation, true);
 
-			function verticalAngle(alpha, beta, gamma)
-			{
-				if (beta > -Math.PI/2 && beta < Math.PI)
-				{
-					return Math.abs(gamma) - Math.PI/2;
-				}
-				else
-				{
-					return Math.PI/2 - Math.abs(gamma);
-				}
-			}
-
-
             function deviceOrientation(event)
             {
 				var alpha = THREE.MathUtils.degToRad(event.alpha);
@@ -207,10 +194,7 @@
 					(beta < -Math.PI/2 || beta > Math.PI/2) && gamma < 0)
 				{
 					VAX.camera.rotation.z += Math.PI;
-					console.log("Rotated camera");
 				}
-
-				var v = verticalAngle(alpha, beta, gamma);
             }
 			
 		</script>
