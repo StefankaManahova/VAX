@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html>
+	<head>
+		<title>Конуси в куб</title>
+		<meta charset="utf-8">
+		
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		
+		<script type="importmap">
+		  {
+			"imports": {
+			  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+			  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+			  "vax": "https://boytchev.github.io/CourseVAX/lib/vax.js"
+			}
+		  }
+		</script>
+	</head>
+	
+	<body>
+		<script type="module">
+		
+			import * as THREE from "three";
+			import * as VAX from "vax";
+			import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+
+			VAX.init();
+
+			VAX.camera.position.set(0, 0, 0);
+			VAX.camera.lookAt(new THREE.Vector3(0, 0, 10));
+			VAX.camera.rotation.z = Math.PI/2;
+
+			VAX.light.position.set(0, 100, 200);
+
+			var light = VAX.light.clone();
+			light.position.set(0, -100, -200);
+			VAX.scene.add(light);
+
+			var ambientLight = new THREE.AmbientLight('ivory');
+			ambientLight.intensity = 4;
+			VAX.scene.add(ambientLight);
+			
+            var cubeGeometry = new THREE.BoxGeometry(100, 100, 100);
+			var cubeMaterial = new THREE.MeshPhongMaterial({color: 'green', side: THREE.BackSide});
+			var cube = new THREE.Mesh(cubeGeometry, cubeMaterial);
+			VAX.scene.add(cube);
+
+			var coneGeometry = new THREE.ConeGeometry(1.5, 6);
+			var cone;
+
+			var x = -45;
+			var y = -45;
+			var z = -45;
+
+			for (y = -40; y <= 40; y += 8)
+			{
+				for (z = -42; z <= 42; z += 6)
+				{
+					var hue = THREE.MathUtils.randInt(0, 360);
+					cone = new THREE.Mesh(coneGeometry, new THREE.MeshPhongMaterial({color: `hsl(${hue}, 80%, 40%)`}));
+					cone.position.set(x + THREE.MathUtils.randFloat(-1, 1), y + THREE.MathUtils.randFloat(-1, 1), z + THREE.MathUtils.randFloat(-1.5, 1.5));
+					VAX.scene.add(cone);
+				}
+			}
+
+			x = 45;
+
+			for (y = -40; y <= 40; y += 8)
+			{
+				for (z = -42; z <= 42; z += 6)
+				{
+					var hue = THREE.MathUtils.randInt(0, 360);
+					cone = new THREE.Mesh(coneGeometry, new THREE.MeshPhongMaterial({color: `hsl(${hue}, 80%, 40%)`}));
+					cone.position.set(x + THREE.MathUtils.randFloat(-1, 1), y + THREE.MathUtils.randFloat(-1, 1), z + THREE.MathUtils.randFloat(-1.5, 1.5));
+					VAX.scene.add(cone);
+				}
+			}
+
+			y = -46;
+
+			for (x = -42; x <= 42; x += 6)
+			{
+				for (z = -42; z <= 42; z += 6)
+				{
+					var hue = THREE.MathUtils.randInt(0, 360);
+					cone = new THREE.Mesh(coneGeometry, new THREE.MeshPhongMaterial({color: `hsl(${hue}, 80%, 40%)`}));
+					cone.position.set(x + THREE.MathUtils.randFloat(-1, 1), y + THREE.MathUtils.randFloat(0, 1), z + THREE.MathUtils.randFloat(-1.5, 1.5));
+					VAX.scene.add(cone);
+				}
+			}
+
+			y = 46;
+
+			for (x = -42; x <= 42; x += 6)
+			{
+				for (z = -42; z <= 42; z += 6)
+				{
+					var hue = THREE.MathUtils.randInt(0, 360);
+					cone = new THREE.Mesh(coneGeometry, new THREE.MeshPhongMaterial({color: `hsl(${hue}, 80%, 40%)`}));
+					cone.position.set(x + THREE.MathUtils.randFloat(-1, 1), y + THREE.MathUtils.randFloat(-1, 1), z + THREE.MathUtils.randFloat(-1.5, 1.5));
+					VAX.scene.add(cone);
+				}
+			}
+
+			z = 45;
+
+			for (y = -40; y <= 40; y += 8)
+			{
+				for (x = -42; x <= 42; x += 6)
+				{
+					var hue = THREE.MathUtils.randInt(0, 360);
+					cone = new THREE.Mesh(coneGeometry, new THREE.MeshPhongMaterial({color: `hsl(${hue}, 80%, 40%)`}));
+					cone.position.set(x + THREE.MathUtils.randFloat(-1, 1), y + THREE.MathUtils.randFloat(-1, 1), z + THREE.MathUtils.randFloat(-1.5, 1.5));
+					VAX.scene.add(cone);
+				}
+			}
+
+			z = -45;
+
+			for (y = -40; y <= 40; y += 8)
+			{
+				for (x = -42; x <= 42; x += 6)
+				{
+					var hue = THREE.MathUtils.randInt(0, 360);
+					cone = new THREE.Mesh(coneGeometry, new THREE.MeshPhongMaterial({color: `hsl(${hue}, 80%, 40%)`}));
+					cone.position.set(x + THREE.MathUtils.randFloat(-1, 1), y + THREE.MathUtils.randFloat(-1, 1), z + THREE.MathUtils.randFloat(-1.5, 1.5));
+					VAX.scene.add(cone);
+				}
+			}
+			
+            window.addEventListener('deviceorientation', deviceOrientation, true);
+
+			function verticalAngle(alpha, beta, gamma)
+			{
+				if (beta > -Math.PI/2 && beta < Math.PI)
+				{
+					return Math.abs(gamma) - Math.PI/2;
+				}
+				else
+				{
+					return Math.PI/2 - Math.abs(gamma);
+				}
+			}
+
+
+            function deviceOrientation(event)
+            {
+				var alpha = THREE.MathUtils.degToRad(event.alpha);
+				var beta = THREE.MathUtils.degToRad(event.beta);
+				var gamma = THREE.MathUtils.degToRad(event.gamma);
+				
+				if (beta > -Math.PI/2 && beta < Math.PI/2)
+				{
+					VAX.camera.lookAt(new THREE.Vector3(0, -Math.cos(gamma), Math.sin(gamma)));
+					console.log(new THREE.Vector3(0, -Math.cos(gamma), Math.sin(gamma)));
+
+					var axis = new THREE.Vector3(0, 1, 0);
+					VAX.camera.rotateOnWorldAxis(axis, alpha);
+				}
+				else
+				{
+					VAX.camera.lookAt(new THREE.Vector3(0, Math.cos(gamma), -Math.sin(gamma)));
+					console.log(new THREE.Vector3(0, Math.cos(gamma), -Math.sin(gamma)));
+
+					var axis = new THREE.Vector3(0, 1, 0);
+					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
+				}
+				
+				if ((beta > -Math.PI/2 && beta < Math.PI/2) && gamma > 0 || 
+					(beta < -Math.PI/2 || beta > Math.PI/2) && gamma < 0)
+				{
+					VAX.camera.rotation.z += Math.PI;
+					console.log("Rotated camera");
+				}
+
+				var v = verticalAngle(alpha, beta, gamma);
+				
+            }
+			
+		</script>
+	</body>
+</html>
+
+
