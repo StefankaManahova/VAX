@@ -192,7 +192,7 @@
 					console.log(new THREE.Vector3(0, -Math.cos(gamma), Math.sin(gamma)));
 
 					var axis = new THREE.Vector3(0, 1, 0);
-					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
+					VAX.camera.rotateOnWorldAxis(axis, alpha);
 				}
 				else
 				{
@@ -200,7 +200,7 @@
 					console.log(new THREE.Vector3(0, Math.cos(gamma), -Math.sin(gamma)));
 
 					var axis = new THREE.Vector3(0, 1, 0);
-					VAX.camera.rotateOnWorldAxis(axis, alpha);
+					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
 				}
 				
 				if ((beta > -Math.PI/2 && beta < Math.PI/2) && gamma > 0 || 
@@ -212,7 +212,7 @@
 
 				var v = verticalAngle(alpha, beta, gamma);
 
-				VAX.camera.rotation.set(VAX.camera.rotation.x, VAX.camera.rotation.y, VAX.camera.rotation.z + Math.PI/2, 'XYZ');
+				//VAX.camera.rotation.set(VAX.camera.rotation.x, VAX.camera.rotation.y, VAX.camera.rotation.z + Math.PI/2, 'XYZ');
             }
 			
 		</script>
