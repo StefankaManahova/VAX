@@ -27,6 +27,43 @@
 
 			VAX.initParallax();
 
+			function resizeVR()
+			{
+				const width = window.innerWidth;
+				const height = window.innerHeight;
+
+				const canvas = VAX.renderer.domElement;
+
+				if (height > width)
+				{
+					VAX.camera.aspect = height / width;
+					VAX.camera.updateProjectionMatrix();
+
+					VAX.effect.setSize(height, width);
+
+					canvas.style.position = 'fixed';
+					canvas.style.top = '0px';
+					canvas.style.left = '0px';
+					canvas.style.transformOrigin = 'top left';
+					canvas.style.transform =
+						`translateX(${width}px) rotate(90deg)`;
+				}
+				else
+				{
+					VAX.camera.aspect = width / height;
+					VAX.camera.updateProjectionMatrix();
+
+					VAX.effect.setSize(width, height);
+
+					canvas.style.transform = 'none';
+				}
+			}
+
+			window.addEventListener('resize', resizeVR);
+			window.addEventListener('orientationchange', resizeVR);
+
+			resizeVR();
+
 			VAX.camera.position.set(0, 0, 0);
 			VAX.camera.lookAt(new THREE.Vector3(0, 0, 10));
 
