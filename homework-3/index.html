@@ -155,7 +155,7 @@
 					console.log(new THREE.Vector3(0, -Math.cos(gamma), Math.sin(gamma)));
 
 					var axis = new THREE.Vector3(0, 1, 0);
-					VAX.camera.rotateOnWorldAxis(axis, alpha);
+					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
 				}
 				else
 				{
@@ -163,7 +163,7 @@
 					console.log(new THREE.Vector3(0, Math.cos(gamma), -Math.sin(gamma)));
 
 					var axis = new THREE.Vector3(0, 1, 0);
-					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
+					VAX.camera.rotateOnWorldAxis(axis, alpha);
 				}
 				
 				if ((beta > -Math.PI/2 && beta < Math.PI/2) && gamma > 0 || 
