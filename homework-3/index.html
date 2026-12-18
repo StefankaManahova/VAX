@@ -29,7 +29,6 @@
 
 			VAX.camera.position.set(0, 0, 0);
 			VAX.camera.lookAt(new THREE.Vector3(0, 0, 10));
-			VAX.camera.rotation.z += Math.PI/2;
 
 			VAX.light.position.set(0, 100, 200);
 
@@ -166,6 +165,8 @@
 					var axis = new THREE.Vector3(0, 1, 0);
 					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
 				}
+
+				VAX.camera.rotation.z = Math.PI/2;
 				
 				if ((beta > -Math.PI/2 && beta < Math.PI/2) && gamma > 0 || 
 					(beta < -Math.PI/2 || beta > Math.PI/2) && gamma < 0)
@@ -175,7 +176,6 @@
 				}
 
 				var v = verticalAngle(alpha, beta, gamma);
-				
             }
 			
 		</script>
