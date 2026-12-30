@@ -32,17 +32,8 @@
             VAX.camera.far = 3000;
 			VAX.camera.updateProjectionMatrix();
 
-			// var controls = new OrbitControls(VAX.camera, VAX.renderer.domElement);
-			// 	controls.enableZoom = false;
-			// 	controls.enablePan = false;
-			// 	controls.enableDamping = true;
-			// 	controls.minPolarAngle = 0.1;
-			// 	controls.maxPolarAngle = Math.PI - 0.1;
-			// 	controls.dampingFactor = 0.1;
-
             VAX.light.position.set(0, 0, 0);
             VAX.camera.position.set(0, 0, 0);
-            //VAX.camera.lookAt(new THREE.Vector3(0, 0, -1));
 
 			VAX.scene.background = new THREE.CubeTextureLoader().load([
 						'skansen/posx.jpg', 'skansen/negx.jpg',
@@ -56,12 +47,12 @@
             const maxVerticalAngle = 5 * Math.PI/8;
 
             var n = 30;
-            var geometry = new THREE.IcosahedronGeometry(40);
+            var geometry = new THREE.IcosahedronGeometry(50);
             var material = new THREE.MeshPhysicalMaterial({
                 envMap: VAX.scene.background,
                 transmission: 1,
                 roughness: 0.01,
-                thickness: 30,
+                thickness: 40,
                 ior: 1.5,
                 reflectivity: 0.2,
             })
