@@ -1,5 +1,11 @@
 <!DOCTYPE html>
 
+<!-- Поне при мен програмата работи и при двете пейзажни ориентации, но ако се изключи опцията за 
+атоматично въртене на екрана на телефона, а след това телефонът се обърне с горната си част в противоположната посока,
+образът се обръща. Това се получи, защото махнах обръщането на камерата при преминаване на 
+северен или южен полюс - тогава пък програмата работеше коректно само при изключено автоматично въртене на екрана.
+Този код е закоментиран и може също да се тества. -->
+
 <html>
 	<head>
 		<title>Тест 3</title>
@@ -22,7 +28,6 @@
 		<script type="module">
 		
 			import * as THREE from "three";
-			import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 			import * as VAX from "vax";
 
 			VAX.init(animate);
@@ -96,13 +101,18 @@
 					var axis = new THREE.Vector3(0, 1, 0);
 					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
 				}
-				
+		
+				// Обръщане на камерата при преминаване на северен или южен полюс
+
+				// if ((beta > -Math.PI/2 && beta < Math.PI/2) && gamma > 0 || 
+				// 	(beta < -Math.PI/2 || beta > Math.PI/2) && gamma < 0)
+				// {
+				// 	VAX.camera.rotation.z += Math.PI;
+				// }
             }
 
 			function animate(t)
 			{
-				//controls.update();
-
                 for (var i = 0; i < objects.length; i++)
                 {
                     objects[i].rotation.set(t/2 + i, t/2 - i, t/3 + i);
