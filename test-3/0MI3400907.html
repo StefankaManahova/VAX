@@ -97,11 +97,6 @@
 					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
 				}
 				
-				if ((beta > -Math.PI/2 && beta < Math.PI/2) && gamma > 0 || 
-					(beta < -Math.PI/2 || beta > Math.PI/2) && gamma < 0)
-				{
-					VAX.camera.rotation.z += Math.PI;
-				}
             }
 
 			function animate(t)
