@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html>
+	<head>
+		<title>Тест 3</title>
+		<meta charset="utf-8">
+		
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		
+		<script type="importmap">
+		  {
+			"imports": {
+			  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+			  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+			  "vax": "https://boytchev.github.io/CourseVAX/lib/vax.js"
+			}
+		  }
+		</script>
+	</head>
+	
+	<body>
+		<script type="module">
+		
+			import * as THREE from "three";
+			import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+			import * as VAX from "vax";
+
+			VAX.init(animate);
+
+            VAX.camera.fov = 30;
+            VAX.camera.near = 400;
+            VAX.camera.far = 3000;
+			VAX.camera.updateProjectionMatrix();
+
+			// var controls = new OrbitControls(VAX.camera, VAX.renderer.domElement);
+			// 	controls.enableZoom = false;
+			// 	controls.enablePan = false;
+			// 	controls.enableDamping = true;
+			// 	controls.minPolarAngle = 0.1;
+			// 	controls.maxPolarAngle = Math.PI - 0.1;
+			// 	controls.dampingFactor = 0.1;
+
+            VAX.light.position.set(0, 0, 0);
+            VAX.camera.position.set(0, 0, 0);
+            //VAX.camera.lookAt(new THREE.Vector3(0, 0, -1));
+
+			VAX.scene.background = new THREE.CubeTextureLoader().load([
+						'skansen/posx.jpg', 'skansen/negx.jpg',
+						'skansen/posy.jpg', 'skansen/negy.jpg',
+						'skansen/posz.jpg', 'skansen/negz.jpg']);
+			VAX.scene.background.colorSpace = THREE.LinearSRGBColorSpace;
+
+            const maxDist = 1000;
+            const minDist = 600;
+            const minVerticalAngle = Math.PI/3;
+            const maxVerticalAngle = 5 * Math.PI/8;
+
+            var n = 30;
+            var geometry = new THREE.IcosahedronGeometry(40);
+            var material = new THREE.MeshPhysicalMaterial({
+                envMap: VAX.scene.background,
+                transmission: 1,
+                roughness: 0.01,
+                thickness: 30,
+                ior: 1.5,
+                reflectivity: 0.2,
+            })
+
+            var objects = [];
+
+            for (var i = 0; i < n; i++)
+            {
+                var mesh = new THREE.Mesh(geometry, material);
+                
+                var r = THREE.MathUtils.randFloat(minDist, maxDist);
+                var a = (i / n) * 2 * Math.PI  + THREE.MathUtils.randFloat(0, 1 / (4 * Math.PI));
+                var b = THREE.MathUtils.randFloat(minVerticalAngle, maxVerticalAngle);
+
+                mesh.position.setFromSphericalCoords(r, b, a);
+                objects.push(mesh);
+                VAX.scene.add(mesh);
+            }
+
+            window.addEventListener('deviceorientation', deviceOrientation, true);
+
+            function deviceOrientation(event)
+            {
+				var alpha = THREE.MathUtils.degToRad(event.alpha);
+				var beta = THREE.MathUtils.degToRad(event.beta);
+				var gamma = THREE.MathUtils.degToRad(event.gamma);
+				
+				if (beta > -Math.PI/2 && beta < Math.PI/2)
+				{
+					VAX.camera.lookAt(new THREE.Vector3(0, -Math.cos(gamma), Math.sin(gamma)));
+					console.log(new THREE.Vector3(0, -Math.cos(gamma), Math.sin(gamma)));
+
+					var axis = new THREE.Vector3(0, 1, 0);
+					VAX.camera.rotateOnWorldAxis(axis, alpha);
+				}
+				else
+				{
+					VAX.camera.lookAt(new THREE.Vector3(0, Math.cos(gamma), -Math.sin(gamma)));
+					console.log(new THREE.Vector3(0, Math.cos(gamma), -Math.sin(gamma)));
+
+					var axis = new THREE.Vector3(0, 1, 0);
+					VAX.camera.rotateOnWorldAxis(axis, Math.PI + alpha);
+				}
+				
+				if ((beta > -Math.PI/2 && beta < Math.PI/2) && gamma > 0 || 
+					(beta < -Math.PI/2 || beta > Math.PI/2) && gamma < 0)
+				{
+					VAX.camera.rotation.z += Math.PI;
+				}
+            }
+
+			function animate(t)
+			{
+				//controls.update();
+
+                for (var i = 0; i < objects.length; i++)
+                {
+                    objects[i].rotation.set(t/2 + i, t/2 - i, t/3 + i);
+                }
+			}
+			
+		</script>	
+	</body>
+</html>
